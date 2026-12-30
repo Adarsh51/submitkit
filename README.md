@@ -9,7 +9,7 @@ Built from a real problem: coordinating an 11-member first-year engineering grou
 ## Quick start
 
 ```bash
-git clone https://github.com/adarsh/submitkit.git
+git clone https://github.com/Adarsh51/submitkit.git
 cd submitkit
 python submitkit.py check examples/sample-submissions
 python submitkit.py check path/to/submissions --manifest
