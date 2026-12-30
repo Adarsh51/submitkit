@@ -8,8 +8,15 @@ DEFAULT_CONFIG = {
     "pattern": r"^(?P<subject>[A-Z]{2,5})_R(?P<roll>\d{1,3})_(?P<name>[A-Z][a-z]+)_(?P<task>[A-Z][A-Za-z0-9]+)_v(?P<version>\d{2})\.[A-Za-z0-9]+$",
     "subjects": ["PPS", "IKS", "MAT", "CHEM", "MEC"],
     "required_subjects": [],
+    "roster": {},
     "ignore": [".gitkeep", "README.md", "manifest.md", "manifest.json"],
 }
+
+def _normalize_roll(roll: str) -> str:
+    s = str(roll).strip()
+    if s[:1].upper() == "R" and s[1:].isdigit():
+        return s[1:]
+    return s
 
 @dataclass
 class FileResult:
@@ -29,6 +36,8 @@ def check_folder(folder):
     folder = Path(folder)
     cfg = load_config(folder)
     rx = re.compile(cfg["pattern"])
+    raw_roster = cfg.get("roster") or {}
+    roster = {_normalize_roll(k): str(v).strip() for k, v in raw_roster.items()}
     results, seen = [], {}
     for path in sorted(folder.iterdir()):
         if not path.is_file() or path.name in cfg.get("ignore", []) or path.name == "submitkit.json":
@@ -43,6 +52,14 @@ def check_folder(folder):
                 errors.append(f"Unknown subject code: {parsed.get('subject')}")
             if parsed.get("version") == "00":
                 errors.append("Version cannot be v00")
+            if roster and parsed.get("roll") is not None:
+                roll = _normalize_roll(parsed["roll"])
+                expected_name = roster.get(roll)
+                actual_name = parsed.get("name", "")
+                if expected_name is None:
+                    errors.append(f"Unknown roll number: R{roll} (not in roster)")
+                elif actual_name.lower() != expected_name.lower():
+                    errors.append(f"Name mismatch for R{roll}: expected {expected_name}, got {actual_name}")
             key = (parsed.get("subject"), parsed.get("roll"), parsed.get("task"))
             if key in seen:
                 errors.append(f"Duplicate task submission, also found: {seen[key]}")

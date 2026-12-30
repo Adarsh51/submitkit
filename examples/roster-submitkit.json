@@ -1,0 +1,10 @@
+{
+  "pattern": "^(?P<subject>[A-Z]{2,5})_R(?P<roll>\\d{1,3})_(?P<name>[A-Z][a-z]+)_(?P<task>[A-Z][A-Za-z0-9]+)_v(?P<version>\\d{2})\\.[A-Za-z0-9]+$",
+  "subjects": ["PPS", "IKS", "MAT", "CHEM", "MEC"],
+  "required_subjects": [],
+  "roster": {
+    "38": "Harsh",
+    "R41": "Ananya"
+  },
+  "ignore": [".gitkeep", "README.md", "manifest.md", "manifest.json"]
+}
