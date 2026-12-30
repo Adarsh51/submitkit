@@ -1,5 +1,7 @@
 # SubmitKit
 
+[हिंदी में पढ़ें (Hindi guide)](README.hi.md)
+
 **Stop wrong file names, duplicate versions, and missing subjects before your team submits.**
 
 SubmitKit is a zero-dependency Python CLI that validates student team submissions against a naming convention, catches empty/duplicate files, checks required subjects, and generates a submission manifest.
