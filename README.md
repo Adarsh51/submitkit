@@ -35,7 +35,7 @@ PPS_R38_Harsh_RegistrationModule_v01.c
 
 ## Configuration
 
-Run `init`, then edit `submitkit.json`: change `subjects`, `required_subjects`, or the regex `pattern` for your college/team.
+Run `init`, then edit `submitkit.json`: change `subjects`, `required_subjects`, `roster` (map roll numbers to expected student names, see `examples/roster-submitkit.json`), or the regex `pattern` for your college/team.
 
 ## Roadmap
 
